@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="2026-05-02--02-init-events-table" author="Sofia Kolodeznikova">
+        <createTable tableName="events" remarks="Events Table">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="title" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="description" type="varchar(2000)"/>
+
+            <column name="type" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="location" type="varchar(255)"/>
+
+            <column name="start_time" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="end_time" type="timestamp"/>
+
+            <column name="capacity" type="integer"/>
+
+            <!-- <column name="organizer_id" type="bigint">
+                <constraints nullable="false"/>
+            </column> -->
+
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_at" type="timestamp"/>
+            <column name="updated_at" type="timestamp"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
